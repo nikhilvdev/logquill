@@ -97,7 +97,7 @@ describe("caller depth", () => {
   it("works for every method family", () => {
     const { logger } = setup();
     const view = logger.opt({ depth: 0 });
-    for (const method of ["trace", "debug", "info", "warn", "error", "fatal", "thought", "action", "observation", "decision"] as const) {
+    for (const method of ["trace", "debug", "info", "warn", "error", "fatal", "thought", "action", "observation", "decision", "verification", "premise"] as const) {
       expect(view[method]("m")!.meta.caller, method).toBeDefined();
     }
   });

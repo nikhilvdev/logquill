@@ -1312,6 +1312,75 @@
           }
         ]
       }
+    },
+    {
+      "name": "retry reasons, verification results and premise sources are shown",
+      "input": {
+        "run_id": "r1",
+        "records": [
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "account is active",
+            "meta": {
+              "run_id": "r1",
+              "kind": "premise",
+              "premise_source": "inference"
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "write",
+            "meta": {
+              "run_id": "r1",
+              "retry_count": 1,
+              "retry_reason": "timeout"
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "row written",
+            "meta": {
+              "run_id": "r1",
+              "kind": "verification",
+              "verified": true
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "row written",
+            "meta": {
+              "run_id": "r1",
+              "kind": "verification",
+              "verified": false
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "ignored",
+            "meta": {
+              "run_id": "r1",
+              "retry_reason": "timeout",
+              "verified": false,
+              "premise_source": "caller"
+            }
+          }
+        ]
+      }
     }
   ]
 }

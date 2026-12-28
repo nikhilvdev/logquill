@@ -779,7 +779,7 @@
           "text": ""
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks retries, verification results and premise sources"
     },
     {
       "name": "a self-parent span with a child",
@@ -846,7 +846,7 @@
           "text": ""
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks retries, verification results and premise sources"
     },
     {
       "name": "a parent cycle",
@@ -915,7 +915,7 @@
           "text": ""
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks retries, verification results and premise sources"
     },
     {
       "name": "a repeated span id",
@@ -1794,7 +1794,7 @@
           "text": "\u251c\u2500 [?] \n\u2514\u2500 [5] None"
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks retries, verification results and premise sources"
     },
     {
       "name": "records without usable meta",
@@ -2461,7 +2461,191 @@
           "text": "\u251c\u2500 [INFO] search\n\u2514\u2500 [INFO] search  (5.0ms)"
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks retries, verification results and premise sources"
+    },
+    {
+      "name": "retry reasons, verification results and premise sources are shown",
+      "input": {
+        "run_id": "r1",
+        "records": [
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "account is active",
+            "meta": {
+              "run_id": "r1",
+              "kind": "premise",
+              "premise_source": "inference"
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "write",
+            "meta": {
+              "run_id": "r1",
+              "retry_count": 1,
+              "retry_reason": "timeout"
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "row written",
+            "meta": {
+              "run_id": "r1",
+              "kind": "verification",
+              "verified": true
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "row written",
+            "meta": {
+              "run_id": "r1",
+              "kind": "verification",
+              "verified": false
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "ignored",
+            "meta": {
+              "run_id": "r1",
+              "retry_reason": "timeout",
+              "verified": false,
+              "premise_source": "caller"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "record_count": 5,
+        "roots": [
+          {
+            "level": "INFO",
+            "message": "account is active",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          },
+          {
+            "level": "INFO",
+            "message": "write",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          },
+          {
+            "level": "INFO",
+            "message": "row written",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          },
+          {
+            "level": "INFO",
+            "message": "row written",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          },
+          {
+            "level": "INFO",
+            "message": "ignored",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          }
+        ],
+        "text": "\u251c\u2500 [INFO] account is active  (from inference)\n\u251c\u2500 [INFO] write  (retry 1: timeout)\n\u251c\u2500 [INFO] row written  (verified)\n\u251c\u2500 [INFO] row written  (not verified)\n\u2514\u2500 [INFO] ignored"
+      },
+      "differs": {
+        "python": {
+          "record_count": 5,
+          "roots": [
+            {
+              "level": "INFO",
+              "message": "account is active",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            },
+            {
+              "level": "INFO",
+              "message": "write",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            },
+            {
+              "level": "INFO",
+              "message": "row written",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            },
+            {
+              "level": "INFO",
+              "message": "row written",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            },
+            {
+              "level": "INFO",
+              "message": "ignored",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            }
+          ],
+          "text": "\u251c\u2500 [INFO] account is active\n\u251c\u2500 [INFO] write\n\u251c\u2500 [INFO] row written\n\u251c\u2500 [INFO] row written\n\u2514\u2500 [INFO] ignored"
+        }
+      },
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks retries, verification results and premise sources"
     }
   ]
 }

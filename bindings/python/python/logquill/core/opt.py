@@ -124,6 +124,18 @@ class OptLogger:
             Level.INFO, message, {"kind": "decision", **meta}, lazy=self._lazy, depth=self._depth
         )
 
+    def verification(self, message: str, /, **meta: Any) -> LogRecord | None:
+        """`Logger.verification` with this view's options."""
+        return self._logger._log(
+            Level.INFO, message, {"kind": "verification", **meta}, lazy=self._lazy, depth=self._depth
+        )
+
+    def premise(self, message: str, /, **meta: Any) -> LogRecord | None:
+        """`Logger.premise` with this view's options."""
+        return self._logger._log(
+            Level.INFO, message, {"kind": "premise", **meta}, lazy=self._lazy, depth=self._depth
+        )
+
     def llm_call(
         self,
         message: str = "llm_call",

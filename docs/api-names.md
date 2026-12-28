@@ -26,7 +26,7 @@ The wire format (record fields and `meta` keys) is `snake_case` in every languag
 | Logger type | `Logger` | `Logger` | `Logger` | `Logger` | `Logger` | `Logger` | `Logger` | `Logger` |
 | Level type | `Level` | `Level` | `Level` | `Level` | `Level` | `Level` | `Level` | `Level` |
 | Log at a level | `trace` `debug` `info` `warn` `error` `fatal` | same | same | `Trace` `Debug` `Info` `Warn` `Error` `Fatal` | same as Node | same as Node | `Trace` `Debug` `Info` `Warn` `Error` `Fatal` | same as Python |
-| Agent kinds | `thought` `action` `observation` `decision` | same | same | `Thought` `Action` `Observation` `Decision` | same as Node | same as Node | `Thought` `Action` `Observation` `Decision` | same as Python |
+| Agent kinds | n/a | `thought` `action` `observation` `decision` `verification` `premise` | same as Python | n/a | n/a | n/a | n/a | n/a |
 | LLM call | `llm_call` | `llm_call` | `llmCall` | `LLMCall` | `llmCall` | `llmCall` | `LlmCall` | `llm_call` |
 | Span | `span` | `span` | `span` | `Span` | `span` | `span` | `Span` | `span` |
 | Child logger | `child` | `child` | `child` | `Child` | `child` | `child` | `Child` | `child` |
@@ -84,7 +84,9 @@ The wire format (record fields and `meta` keys) is `snake_case` in every languag
 | Runtime level: file / env watcher | `LevelFileWatcher` / `LevelEnvWatcher` | same | same | same | same | same | same | same |
 | Patch an LLM SDK | n/a | `instrument.anthropic` `.openai` `.litellm` | `instrument.anthropic` `.openai` | per SDK | per SDK | per SDK | per SDK | per SDK |
 | Logging-framework bridge | n/a | stdlib `logging`, `structlog`, `loguru` | pino, winston | `log/slog` | SLF4J | swift-log | `Microsoft.Extensions.Logging` | `Logger` |
-| MCP trace propagation | `mcp::propagate` / `mcp::inbound` | `mcp.propagate` / `mcp.inbound` | `propagate` / `inbound` | `Propagate` / `Inbound` | same as Node | same as Node | `Propagate` / `Inbound` | `propagate` / `inbound` |
+| MCP trace propagation | n/a | `tracing.mcp.propagate` / `inbound` | `propagate` / `inbound` (`logquill/instrument`) | n/a | n/a | n/a | n/a | n/a |
+
+Where agent kinds or MCP helpers are `n/a`, set the same `meta` keys on an ordinary log call (for example `kind`, `verified`, `premise_source`, `mcp`).
 
 ## Adding a name
 

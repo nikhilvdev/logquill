@@ -448,6 +448,17 @@ def test_propagate_carries_a_w3c_traceparent_and_a_run_id_only_when_given():
     assert propagate(run_id="r1")["logquill/run-id"] == "r1"
 
 
+def test_verification_and_premise_set_their_kind():
+    log, sink = make()
+    log.premise("account is active", premise_source="inference")
+    log.opt().verification("row written", verified=False, tool_call_id="c1")
+    assert [(r["level"], r["meta"]["kind"]) for r in sink.records] == [
+        ("INFO", "premise"),
+        ("INFO", "verification"),
+    ]
+    assert sink.records[1]["meta"]["verified"] is False
+
+
 def test_inbound_records_the_server_version():
     log, sink = make()
     with inbound(None, server="s", tool="t", server_version="1.4.0"):

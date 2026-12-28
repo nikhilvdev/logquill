@@ -534,6 +534,16 @@ class Logger:
         decision for a step or run, for harness/agentic tracing."""
         return self._log(Level.INFO, message, {"kind": "decision", **meta})
 
+    def verification(self, message: str, /, **meta: Any) -> LogRecord | None:
+        """`.info()` tagged `meta.kind = "verification"`: the result of checking that a claimed action really happened.
+        Pass `verified=True/False`, and `tool_call_id=` to link the call it checks."""
+        return self._log(Level.INFO, message, {"kind": "verification", **meta})
+
+    def premise(self, message: str, /, **meta: Any) -> LogRecord | None:
+        """`.info()` tagged `meta.kind = "premise"`: a claim the agent relies on. Pass `premise_source=` as `"caller"`,
+        `"retrieved"`, `"tool"` or `"inference"`."""
+        return self._log(Level.INFO, message, {"kind": "premise", **meta})
+
     def llm_call(
         self,
         message: str = "llm_call",
