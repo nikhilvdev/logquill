@@ -6,6 +6,11 @@ Python, and the `logquill-js` repository for JavaScript.
 
 ## Unreleased
 
+- Added: `logquill trace`, `logquill dev` and the trace viewer now mark a repeated tool call with its retry number, such as `(retry 2)`.
+- Added: `verification` and `premise` methods in Python and Node. A verification records whether a claimed action really happened (`verified`); a premise records a claim the agent relied on and where it came from (`premise_source`). The trace tree shows both.
+- Added: `meta.retry_reason` says what triggered a retry, shown in the trace tree as `(retry 1: timeout)`.
+- Added: a page on using LogQuill next to OpenTelemetry and Langfuse, and README guidance on keeping logs off stdout in stdio MCP servers.
+- Added: MCP records can carry the server's version as `meta.mcp.server_version`. Pass `server_version` to `inbound` in Python, or `serverVersion` in Node, so a server that changed between runs is visible in the logs.
 - Added: a fuller `CONTRIBUTING.md` covering repository layout, per-language setup, the contract and versioning rules, testing and quality expectations, review and merge, CI, dependencies, security reporting, releases and licensing of contributions.
 
 ## 3.0.0 - 2026-11-08

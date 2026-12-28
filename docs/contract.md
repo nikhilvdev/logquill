@@ -36,15 +36,18 @@ All fields optional, no others allowed: `model` (string), `tokens_in` / `tokens_
 
 | Field | Meaning |
 |---|---|
-| `kind` | `thought`, `action`, `observation` or `decision` (free-form otherwise) |
+| `kind` | `thought`, `action`, `observation`, `decision`, `verification` or `premise` (free-form otherwise) |
 | `run_id` | Groups one agent run |
 | `span_id`, `parent_span_id` | Per-step ids; a span id is 16 lowercase hex characters |
 | `duration_ms` | Stamped when a span closes |
 | `trace_id` | Follows one request across services (W3C `traceparent`, X-Ray or GCP header, or generated) |
 | `thread_id`, `node_name` | LangGraph: a resumable conversation across runs, and the node that produced the record |
 | `retry_count` | Integer ≥ 0; how often the same tool call was reopened |
+| `retry_reason` | What triggered a retried call, supplied by the caller (e.g. `timeout`, `model`) |
+| `verified` | Boolean, on a `verification` record: whether checking the claimed action passed. LogQuill records the result; it does not check anything itself |
+| `premise_source` | On a `premise` record: `caller`, `retrieved`, `tool` or `inference` |
 | `state_diff` | Object; state before and after a span |
-| `mcp.server`, `mcp.tool`, `mcp.run_id` | Model Context Protocol correlation |
+| `mcp.server`, `mcp.tool`, `mcp.server_version`, `mcp.run_id` | Model Context Protocol correlation |
 | `tool`, `tool_call_id`, `provider`, `agent_name`, `agent_id`, `response_model`, `operation` | GenAI hints; `operation` is `chat`, `text_completion` or `invoke_agent` |
 
 ## Privacy

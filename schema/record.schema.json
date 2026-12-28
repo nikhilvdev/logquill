@@ -94,6 +94,18 @@
           "type": "object",
           "description": "State captured before and after a span, governed by Logger(content_policy=...) the same as input_messages."
         },
+        "retry_reason": {
+          "type": "string",
+          "description": "What triggered a retried call, e.g. timeout or model."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "On a verification record: whether the check of a claimed action passed."
+        },
+        "premise_source": {
+          "type": "string",
+          "description": "On a premise record: caller, retrieved, tool or inference."
+        },
         "mcp": {
           "$ref": "#/$defs/mcp"
         },
@@ -168,6 +180,10 @@
         },
         "tool": {
           "type": "string"
+        },
+        "server_version": {
+          "type": "string",
+          "description": "Version of the MCP server that handled the call."
         },
         "run_id": {
           "type": "string",

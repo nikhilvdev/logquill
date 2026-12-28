@@ -434,6 +434,16 @@ export class Logger {
     return this.dispatch(Level.INFO, message, { kind: "decision", ...meta });
   }
 
+  /** `.info()` tagged `meta.kind = "verification"`: the result of checking that a claimed action really happened. Pass `verified`, and `tool_call_id` to link the call it checks. */
+  verification(message: string, meta: Record<string, unknown> = {}): LogRecord | null {
+    return this.dispatch(Level.INFO, message, { kind: "verification", ...meta });
+  }
+
+  /** `.info()` tagged `meta.kind = "premise"`: a claim the agent relies on. Pass `premise_source` as `"caller"`, `"retrieved"`, `"tool"` or `"inference"`. */
+  premise(message: string, meta: Record<string, unknown> = {}): LogRecord | null {
+    return this.dispatch(Level.INFO, message, { kind: "premise", ...meta });
+  }
+
   /**
    * Logs one LLM call as an `.action()` carrying the record's first-class `llm`
    * block (`model`, `tokens_in`, `tokens_out`, `cost_usd`, `latency_ms`,

@@ -53,11 +53,20 @@ def propagate(*, trace_id: str | None = None, run_id: str | None = None) -> dict
 
 
 @contextmanager
-def inbound(meta: Mapping[str, Any] | None, *, server: str, tool: str) -> Iterator[None]:
+def inbound(
+    meta: Mapping[str, Any] | None,
+    *,
+    server: str,
+    tool: str,
+    server_version: str | None = None,
+) -> Iterator[None]:
     """Server side: wraps handling one MCP request (typically a whole tool
     call). `meta` is the inbound request's `_meta` field exactly as the SDK
     hands it to you — in the official Python SDK, `ctx.request_context.meta`
     from inside a tool handler; `None` (no `_meta` sent) is fine.
+
+    `server_version` is the version of this server; pass it so a change between
+    runs shows up as `meta.mcp.server_version`.
 
     For the duration of the block:
 
@@ -74,6 +83,8 @@ def inbound(meta: Mapping[str, Any] | None, *, server: str, tool: str) -> Iterat
     traceparent = meta.get(TRACEPARENT_KEY)
     token = set_traceparent(traceparent if isinstance(traceparent, str) else None)
     mcp_context: dict[str, Any] = {"server": server, "tool": tool}
+    if server_version:
+        mcp_context["server_version"] = server_version
     run_id = meta.get(RUN_ID_KEY)
     if isinstance(run_id, str) and run_id:
         mcp_context["run_id"] = run_id

@@ -187,6 +187,16 @@ export class OptLogger {
     );
   }
 
+  /** `Logger.verification` with this view's options. */
+  verification(message: string, meta: Record<string, unknown> = {}): LogRecord | null {
+    return this.logger.dispatch(Level.INFO, message, { kind: "verification", ...meta }, this.dispatchOptions);
+  }
+
+  /** `Logger.premise` with this view's options. */
+  premise(message: string, meta: Record<string, unknown> = {}): LogRecord | null {
+    return this.logger.dispatch(Level.INFO, message, { kind: "premise", ...meta }, this.dispatchOptions);
+  }
+
   /** `Logger.llmCall` with this view's options. */
   llmCall(options: LlmCallOptions, meta: Record<string, unknown> = {}): LogRecord | null {
     const { message = "llm_call", ...fields } = options;

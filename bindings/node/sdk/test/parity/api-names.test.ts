@@ -8,7 +8,7 @@ const exported = sdk as unknown as Record<string, unknown>;
 
 const loggerMethods = [
   "trace", "debug", "info", "warn", "error", "fatal", // levels
-  "thought", "action", "observation", "decision", // agent kinds
+  "thought", "action", "observation", "decision", "verification", "premise", // agent kinds
   "llmCall", "span", "child", "use", "setLevel", "flush", "close", "opt",
 ];
 

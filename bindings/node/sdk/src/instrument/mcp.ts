@@ -38,15 +38,17 @@ export function propagate(
  *
  * Inside `fn`, `TraceContextPlugin` on any logger resolves to the client's
  * `trace_id`, and every record carries `meta.mcp.server`, `meta.mcp.tool` and,
- * if the client sent one, `meta.mcp.run_id`. Returns `fn`'s result unchanged.
+ * if the client sent one, `meta.mcp.run_id`; `serverVersion` is recorded as
+ * `meta.mcp.server_version`. Returns `fn`'s result unchanged.
  */
 export async function inbound<T>(
   meta: Record<string, unknown> | undefined,
-  options: { server: string; tool: string },
+  options: { server: string; tool: string; serverVersion?: string },
   fn: () => T | Promise<T>,
 ): Promise<T> {
   const traceparent = meta?.[TRACEPARENT_KEY];
   const mcp: Record<string, unknown> = { server: options.server, tool: options.tool };
+  if (options.serverVersion) mcp.server_version = options.serverVersion;
   const runId = meta?.[RUN_ID_KEY];
   if (typeof runId === "string" && runId) mcp.run_id = runId;
   // scoped to the block, so the caller's own trace id is back as soon as it ends (see `withTraceparent`)

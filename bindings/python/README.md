@@ -1375,6 +1375,19 @@ intervening `.uninstrument()` raises, so a call is never wrapped twice.
 instrumented; see each provider module's docstring
 (`logquill.instrument.anthropic`, `.openai`, `.litellm`).
 
+**Retry reasons, premises and verification.** Record what an agent relied on,
+why it retried, and whether a claimed action really happened. LogQuill records
+what you pass it; your code does the checking.
+
+```python
+log.premise("account is active", premise_source="inference")
+log.action("write_row", tool="db", tool_call_id="c1")
+log.action("write_row", tool="db", tool_call_id="c1", retry_reason="timeout")
+log.verification("row written", verified=False, tool_call_id="c1")
+```
+
+`logquill trace` marks these `(from inference)`, `(retry 1: timeout)` and `(not verified)`.
+
 **MCP (Model Context Protocol).** `logquill.tracing.mcp` propagates trace context
 over an MCP request and stamps `meta.mcp.*` on records logged while handling
 one — with no dependency on the `mcp` package itself, since both sides just
@@ -1390,10 +1403,11 @@ await session.call_tool("search", {"q": "..."}, meta=propagate(run_id=agent_run_
 
 # server, inside the tool handler:
 server_log = Logger("mcp.files", plugins=[TraceContextPlugin()])
-with inbound(ctx.request_context.meta, server="files", tool="search"):
+with inbound(ctx.request_context.meta, server="files", tool="search", server_version="1.4.0"):
     server_log.info("handling search")  # meta.trace_id matches the client's own
                                           # call, and meta.mcp = {"server": "files",
-                                          # "tool": "search", "run_id": agent_run_id}
+                                          # "tool": "search", "server_version": "1.4.0",
+                                          # "run_id": agent_run_id}
 ```
 
 `propagate()`'s keys are namespaced under `logquill/`, an unreserved `_meta`
@@ -1402,6 +1416,16 @@ prefix per the MCP spec (reserved prefixes contain a
 server's own `RunPlugin` run id — it rides along informationally, under
 `meta.mcp.run_id`, since the server handling a tool call is its own run, not
 a continuation of the client's.
+
+A stdio MCP server uses stdout for the protocol, so logs written there corrupt
+it. Send console logs to stderr:
+
+```python
+import sys
+from logquill import ConsoleTransport, Logger
+
+server_log = Logger("mcp.files", transports=[ConsoleTransport(stdout=sys.stderr)])
+```
 
 ## Async dispatch & serverless safety
 

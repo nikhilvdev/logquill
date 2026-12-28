@@ -257,6 +257,50 @@
       }
     },
     {
+      "name": "retry reason",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "search",
+        "meta": {
+          "kind": "action",
+          "retry_count": 1,
+          "retry_reason": "timeout"
+        }
+      }
+    },
+    {
+      "name": "verification",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "row written",
+        "meta": {
+          "kind": "verification",
+          "verified": false,
+          "tool_call_id": "c1"
+        }
+      }
+    },
+    {
+      "name": "premise",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "account is active",
+        "meta": {
+          "kind": "premise",
+          "premise_source": "inference"
+        }
+      }
+    },
+    {
       "name": "MCP fields",
       "record": {
         "schema_version": "2.0",
@@ -268,7 +312,8 @@
           "kind": "action",
           "mcp": {
             "server": "files",
-            "tool": "read_file"
+            "tool": "read_file",
+            "server_version": "1.4.0"
           }
         }
       }
@@ -751,6 +796,48 @@
       }
     },
     {
+      "name": "retry_reason is a number",
+      "why": "retry_reason is a string",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "hello",
+        "meta": {
+          "retry_reason": 1
+        }
+      }
+    },
+    {
+      "name": "verified is a string",
+      "why": "verified is a boolean",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "hello",
+        "meta": {
+          "verified": "yes"
+        }
+      }
+    },
+    {
+      "name": "premise_source is a number",
+      "why": "premise_source is a string",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "hello",
+        "meta": {
+          "premise_source": 1
+        }
+      }
+    },
+    {
       "name": "mcp is a string",
       "why": "mcp is an object",
       "record": {
@@ -776,6 +863,22 @@
         "meta": {
           "mcp": {
             "server": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "mcp.server_version is a number",
+      "why": "mcp.server_version is a string",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "hello",
+        "meta": {
+          "mcp": {
+            "server_version": 1
           }
         }
       }

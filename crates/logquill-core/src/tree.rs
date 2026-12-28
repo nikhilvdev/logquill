@@ -184,6 +184,26 @@ fn thousands(x: f64, places: usize) -> String {
 
 fn label(node: &TreeNode) -> String {
     let mut parts = Vec::new();
+    let meta = |key: &str| node.record.get("meta").and_then(|m| m.get(key));
+    let text = |key: &str| meta(key).and_then(Value::as_str).filter(|s| !s.is_empty());
+    if let Some(n) = meta("retry_count")
+        .and_then(Value::as_u64)
+        .filter(|&n| n > 0)
+    {
+        match text("retry_reason") {
+            Some(reason) => parts.push(format!("retry {n}: {reason}")),
+            None => parts.push(format!("retry {n}")),
+        }
+    }
+    match text("kind") {
+        Some("verification") => {
+            if let Some(passed) = meta("verified").and_then(Value::as_bool) {
+                parts.push(if passed { "verified" } else { "not verified" }.to_string());
+            }
+        }
+        Some("premise") => parts.extend(text("premise_source").map(|s| format!("from {s}"))),
+        _ => {}
+    }
     if let Some(duration) = node.duration_ms {
         parts.push(format!("{}ms", thousands(duration, 1)));
     }

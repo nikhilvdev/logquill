@@ -56,6 +56,13 @@ describe("inbound", () => {
     ]);
   });
 
+  it("records the server version when given", async () => {
+    const { logger, sink } = setup();
+    await inbound(undefined, { server: "s", tool: "t", serverVersion: "1.4.0" }, () => logger.info("x"));
+    await logger.flush();
+    expect(sink.records[0]!.meta.mcp).toEqual({ server: "s", tool: "t", server_version: "1.4.0" });
+  });
+
   it("with no metadata at all it still stamps mcp, and has no trace to inherit", async () => {
     const { logger, sink } = setup();
     await inbound(undefined, { server: "s", tool: "t" }, () => {
