@@ -1281,6 +1281,37 @@
           }
         ]
       }
+    },
+    {
+      "name": "a retried tool call shows its retry count",
+      "input": {
+        "run_id": "r1",
+        "records": [
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "search",
+            "meta": {
+              "run_id": "r1",
+              "retry_count": 0
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "search",
+            "meta": {
+              "run_id": "r1",
+              "retry_count": 2,
+              "duration_ms": 5
+            }
+          }
+        ]
+      }
     }
   ]
 }
