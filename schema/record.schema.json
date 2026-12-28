@@ -169,6 +169,10 @@
         "tool": {
           "type": "string"
         },
+        "server_version": {
+          "type": "string",
+          "description": "Version of the MCP server that handled the call."
+        },
         "run_id": {
           "type": "string",
           "description": "Informational: which client-side agent run triggered this MCP request. Never overrides this process's own run_id."

@@ -268,7 +268,8 @@
           "kind": "action",
           "mcp": {
             "server": "files",
-            "tool": "read_file"
+            "tool": "read_file",
+            "server_version": "1.4.0"
           }
         }
       }
@@ -776,6 +777,22 @@
         "meta": {
           "mcp": {
             "server": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "mcp.server_version is a number",
+      "why": "mcp.server_version is a string",
+      "record": {
+        "schema_version": "2.0",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "level": "INFO",
+        "logger": "app",
+        "message": "hello",
+        "meta": {
+          "mcp": {
+            "server_version": 1
           }
         }
       }

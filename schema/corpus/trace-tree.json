@@ -2376,6 +2376,63 @@
         ],
         "text": "\u2514\u2500 [INFO] p\n   \u251c\u2500 [INFO] leaf 0\n   \u251c\u2500 [INFO] leaf 1\n   \u251c\u2500 [INFO] leaf 2\n   \u251c\u2500 [INFO] leaf 3\n   \u251c\u2500 [INFO] leaf 4\n   \u251c\u2500 [INFO] leaf 5\n   \u251c\u2500 [INFO] leaf 6\n   \u251c\u2500 [INFO] leaf 7\n   \u251c\u2500 [INFO] leaf 8\n   \u251c\u2500 [INFO] leaf 9\n   \u251c\u2500 [INFO] leaf 10\n   \u2514\u2500 [INFO] leaf 11"
       }
+    },
+    {
+      "name": "a retried tool call shows its retry count",
+      "input": {
+        "run_id": "r1",
+        "records": [
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "search",
+            "meta": {
+              "run_id": "r1",
+              "retry_count": 0
+            }
+          },
+          {
+            "schema_version": "2.0",
+            "timestamp": "2026-01-01T00:00:00.000Z",
+            "level": "INFO",
+            "logger": "agent",
+            "message": "search",
+            "meta": {
+              "run_id": "r1",
+              "retry_count": 2,
+              "duration_ms": 5
+            }
+          }
+        ]
+      },
+      "expected": {
+        "record_count": 2,
+        "roots": [
+          {
+            "level": "INFO",
+            "message": "search",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          },
+          {
+            "level": "INFO",
+            "message": "search",
+            "rollup": {
+              "tokens_in": 0,
+              "tokens_out": 0,
+              "cost_usd": 0.0
+            },
+            "children": []
+          }
+        ],
+        "text": "\u251c\u2500 [INFO] search\n\u2514\u2500 [INFO] search  (retry 2, 5.0ms)"
+      }
     }
   ]
 }

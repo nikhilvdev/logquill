@@ -208,6 +208,7 @@ function fmtSpan(start, end) {
 function annotate(node) {
   const parts = [];
   const meta = node.record.meta || {};
+  if (meta.retry_count > 0) parts.push(`retry ${Number(meta.retry_count)}`);
   if (typeof meta.duration_ms === "number") parts.push(fmtMs(meta.duration_ms));
   const r = node.rollup || {};
   if (r.tokens_in || r.tokens_out) parts.push(`${r.tokens_in}→${r.tokens_out} tok`);

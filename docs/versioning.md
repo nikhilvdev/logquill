@@ -12,7 +12,7 @@ CI checks that every manifest agrees on the version before a release.
 
 | Bump | When |
 |---|---|
-| **Major** | Anything in the [cross-language contract](contract.md) changes (record shape, level weights, field names, the `llm` block, the content policy, hash-chain format), or a public API is removed or changes meaning. A contract change is *always* a major bump, even if no code in one binding changed |
+| **Major** | Anything in the [cross-language contract](contract.md) changes (record shape, level weights, field names, the `llm` block, the content policy, hash-chain format), or a public API is removed or changes meaning. A contract change is *always* a major bump, even if no code in one binding changed. The one exception: a new optional `meta` field is minor |
 | **Minor** | New backward-compatible features: a transport, a plugin, an adapter, a CLI command, a new optional field |
 | **Patch** | Bug fixes and documentation, with no change in the contract |
 

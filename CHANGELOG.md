@@ -6,6 +6,8 @@ Python, and the `logquill-js` repository for JavaScript.
 
 ## Unreleased
 
+- Added: `logquill trace`, `logquill dev` and the trace viewer now mark a repeated tool call with its retry number, such as `(retry 2)`.
+- Added: MCP records can carry the server's version as `meta.mcp.server_version`. Pass `server_version` to `inbound` in Python, or `serverVersion` in Node, so a server that changed between runs is visible in the logs.
 - Added: a fuller `CONTRIBUTING.md` covering repository layout, per-language setup, the contract and versioning rules, testing and quality expectations, review and merge, CI, dependencies, security reporting, releases and licensing of contributions.
 
 ## 3.0.0 - 2026-11-08

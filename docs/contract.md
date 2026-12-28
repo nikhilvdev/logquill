@@ -44,7 +44,7 @@ All fields optional, no others allowed: `model` (string), `tokens_in` / `tokens_
 | `thread_id`, `node_name` | LangGraph: a resumable conversation across runs, and the node that produced the record |
 | `retry_count` | Integer ≥ 0; how often the same tool call was reopened |
 | `state_diff` | Object; state before and after a span |
-| `mcp.server`, `mcp.tool`, `mcp.run_id` | Model Context Protocol correlation |
+| `mcp.server`, `mcp.tool`, `mcp.server_version`, `mcp.run_id` | Model Context Protocol correlation |
 | `tool`, `tool_call_id`, `provider`, `agent_name`, `agent_id`, `response_model`, `operation` | GenAI hints; `operation` is `chat`, `text_completion` or `invoke_agent` |
 
 ## Privacy

@@ -1390,10 +1390,11 @@ await session.call_tool("search", {"q": "..."}, meta=propagate(run_id=agent_run_
 
 # server, inside the tool handler:
 server_log = Logger("mcp.files", plugins=[TraceContextPlugin()])
-with inbound(ctx.request_context.meta, server="files", tool="search"):
+with inbound(ctx.request_context.meta, server="files", tool="search", server_version="1.4.0"):
     server_log.info("handling search")  # meta.trace_id matches the client's own
                                           # call, and meta.mcp = {"server": "files",
-                                          # "tool": "search", "run_id": agent_run_id}
+                                          # "tool": "search", "server_version": "1.4.0",
+                                          # "run_id": agent_run_id}
 ```
 
 `propagate()`'s keys are namespaced under `logquill/`, an unreserved `_meta`
