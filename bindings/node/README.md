@@ -74,6 +74,23 @@ statement, row mapping, redaction, PII patterns, ECS, SQL rows and the GenAI att
 code as every other binding, and the shared corpus (`schema/corpus/`, 22 groups) runs against the addon in
 `tests/corpus.test.mjs`.
 
+## Agent records and MCP
+
+```js
+import { ConsoleTransport, Logger } from "logquill";
+
+// A stdio MCP server uses stdout for the protocol, so send logs to stderr.
+const toStderr = { log: console.error, error: console.error };
+const log = new Logger("mcp.files", { transports: [new ConsoleTransport({ console: toStderr })] });
+
+log.premise("account is active", { premise_source: "inference" });
+log.action("write_row", { tool: "db", tool_call_id: "c1", retry_reason: "timeout" });
+log.verification("row written", { verified: false, tool_call_id: "c1" });
+```
+
+LogQuill records what you pass it; your code does the checking. `logquill trace` shows retry reasons,
+premise sources and verification results.
+
 ## How it differs from the 2.0 JavaScript package
 
 - Records cross into Rust as JSON text. A JavaScript number cannot tell `1` from `1.0`, so the pure helpers
