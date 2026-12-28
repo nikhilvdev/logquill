@@ -660,6 +660,10 @@ class TNode:
 def tree_label(node):
     tin, tout, cost = node.rollup()
     parts = []
+    meta = node.record.get("meta")
+    retries = meta.get("retry_count") if isinstance(meta, dict) else None
+    if type(retries) is int and retries > 0:
+        parts.append(f"retry {retries}")
     if node.duration is not None:
         parts.append(f"{node.duration:,.1f}ms")
     if tin or tout:
@@ -1094,7 +1098,7 @@ def settle_case(group, case, py, other):
     if group in scenarios:
         return scenarios[group](data), "09 — D24 tail and flight-recorder sets are bounded; D36 messages show JSON values and wire names; D44 a full alert table never drops an alert; D5 run ids are 32 hex digits"
     if group == "trace-tree":
-        return settle_tree(data), "06 — a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`"
+        return settle_tree(data), "06 — a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
     if group == "sql-rows":
         return settle_sql(data), "D33 — an llm column beside meta, so a stored record reads back whole; D32 — one UTF-8 JSON spelling for meta; one table definition per dialect"
     if group == "graph-rows":

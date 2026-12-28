@@ -779,7 +779,7 @@
           "text": ""
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
     },
     {
       "name": "a self-parent span with a child",
@@ -846,7 +846,7 @@
           "text": ""
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
     },
     {
       "name": "a parent cycle",
@@ -915,7 +915,7 @@
           "text": ""
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
     },
     {
       "name": "a repeated span id",
@@ -1794,7 +1794,7 @@
           "text": "\u251c\u2500 [?] \n\u2514\u2500 [5] None"
         }
       },
-      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`"
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
     },
     {
       "name": "records without usable meta",
@@ -2432,7 +2432,36 @@
           }
         ],
         "text": "\u251c\u2500 [INFO] search\n\u2514\u2500 [INFO] search  (retry 2, 5.0ms)"
-      }
+      },
+      "differs": {
+        "python": {
+          "record_count": 2,
+          "roots": [
+            {
+              "level": "INFO",
+              "message": "search",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            },
+            {
+              "level": "INFO",
+              "message": "search",
+              "rollup": {
+                "tokens_in": 0,
+                "tokens_out": 0,
+                "cost_usd": 0.0
+              },
+              "children": []
+            }
+          ],
+          "text": "\u251c\u2500 [INFO] search\n\u2514\u2500 [INFO] search  (5.0ms)"
+        }
+      },
+      "rule": "06 \u2014 a record that would become its own ancestor is a root, never dropped; a missing message or level prints as an empty message or `?`; 3.x marks a retried call with its retry number"
     }
   ]
 }
