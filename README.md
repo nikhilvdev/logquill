@@ -1,5 +1,7 @@
 # LogQuill
 
+![LogQuill: structured logging for services and AI agents, with a trace of an agent run](docs/assets/logo.svg)
+
 [![CI](https://github.com/nikhilvdev/logquill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nikhilvdev/logquill/actions/workflows/ci.yml?query=branch%3Amain)
 [![Release](https://github.com/nikhilvdev/logquill/actions/workflows/release.yml/badge.svg)](https://github.com/nikhilvdev/logquill/actions/workflows/release.yml)
 [![License](https://img.shields.io/github/license/nikhilvdev/logquill)](LICENSE)
