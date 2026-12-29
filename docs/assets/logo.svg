@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-label="LogQuill: structured logging for services and AI agents">
+  <rect width="960" height="260" rx="20" fill="#0f172a"/>
+  <!-- quill -->
+  <path d="M52 176C60 112 96 62 164 44c-2 46-24 92-86 112l30-2c-12 14-30 22-48 24z" fill="#38bdf8"/>
+  <path d="M42 206C66 154 100 100 150 60" fill="none" stroke="#0f172a" stroke-width="5"/>
+  <path d="M42 206l20-42" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 222h132" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <!-- name -->
+  <g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="196" y="126" font-size="68" font-weight="700" fill="#f8fafc">Log<tspan fill="#38bdf8">Quill</tspan></text>
+    <text x="200" y="164" font-size="18" fill="#94a3b8">Structured logs for services and AI agents</text>
+  </g>
+  <!-- what the product shows: a run's trace tree -->
+  <rect x="580" y="40" width="348" height="180" rx="12" fill="#1e293b"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#e2e8f0" xml:space="preserve">
+    <text x="600" y="72" fill="#94a3b8">$ logquill trace</text>
+    <text x="600" y="106">├─ plan  <tspan fill="#94a3b8">420→88 tok</tspan></text>
+    <text x="600" y="134">├─ search  <tspan fill="#fbbf24">retry 1: timeout</tspan></text>
+    <text x="600" y="162">├─ write_row</text>
+    <text x="600" y="190">└─ row written  <tspan fill="#f87171">not verified</tspan></text>
+  </g>
+</svg>
